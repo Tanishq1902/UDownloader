@@ -1,0 +1,90 @@
+{
+  "name": "udownloader",
+  "productName": "UDownloader",
+  "version": "1.0.0",
+  "description": "Paste a link, get the video as MP4 or its audio as MP3. A calm Windows app around yt-dlp.",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "engines": "node scripts/fetch-engines.js",
+    "icon": "electron scripts/make-icon.js",
+    "test": "electron scripts/ui-test.js ui-test-out",
+    "dist": "node scripts/fetch-engines.js && electron-builder --win nsis --x64 --publish never",
+    "package": "electron-packager . UDownloader --platform=win32 --arch=x64 --icon=build/icon.ico --out=dist --overwrite --extra-resource=bin --ignore=^/bin --ignore=^/dist --ignore=^/build/icon-src --ignore=^/scripts --ignore=^/installer --ignore=^/release --ignore=^/licenses --ignore=^/[.] --ignore=^/DESIGN.md --ignore=^/PRODUCT.md",
+    "install_app": "powershell -NoProfile -ExecutionPolicy Bypass -File installer/install.ps1 -Launch"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "license": "MIT",
+  "author": "UDownloader contributors",
+  "build": {
+    "appId": "com.udownloader.app",
+    "productName": "UDownloader",
+    "copyright": "Copyright © 2026 UDownloader contributors",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "*.exe",
+          "*.dll"
+        ]
+      },
+      {
+        "from": "licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "UDownloader",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "uninstallDisplayName": "UDownloader",
+      "artifactName": "UDownloader-Setup.exe",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    },
+    "compression": "maximum"
+  }
+}

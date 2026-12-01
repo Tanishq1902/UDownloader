@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'" />
+  <title>UDownloader</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <img src="icon.png" alt="" class="brand-mark" />
+    <span class="brand-name">UDownloader</span>
+  </header>
+
+  <main class="shell" id="shell">
+    <div class="column">
+      <section class="intro">
+        <!-- shown only while nothing is loaded -->
+        <div class="intro-text">
+          <h1>Save a video or its audio</h1>
+          <p class="lede">Paste a YouTube link. Video saves as MP4, audio as MP3 with its cover art, into <span id="folderName">your folder</span>.</p>
+        </div>
+
+        <form class="urlfield" id="omnibox" autocomplete="off">
+          <span class="ic field-icon" data-icon="link"></span>
+          <input id="url" type="text" spellcheck="false"
+                 placeholder="youtube.com/watch?v=…" aria-label="Video link" aria-describedby="hint" />
+          <button type="button" class="btn secondary" id="pasteBtn" title="Paste from clipboard (Ctrl+V)">Paste</button>
+          <button type="submit" class="btn primary" id="fetchBtn"><span class="btn-label">Load</span></button>
+        </form>
+        <div class="hint" id="hint" role="status">
+          <span class="hint-text" id="hintText"></span>
+          <button type="button" class="link-btn" id="hintAction" hidden>Details</button>
+          <span class="hint-detail" id="hintDetail" hidden></span>
+        </div>
+      </section>
+
+      <!-- the chosen video -->
+      <section class="card preview" id="preview" hidden aria-label="Video to save">
+        <div class="art-col">
+          <div class="art">
+            <img id="pvThumb" alt="" />
+            <span class="duration" id="pvDuration"></span>
+          </div>
+          <p class="pv-meta" id="pvMeta"></p>
+          <p class="pv-out" id="pvOut"></p>
+        </div>
+        <div class="pv-body">
+          <h2 id="pvTitle"></h2>
+
+          <div class="segmented" id="formatGroup" role="radiogroup" aria-label="Format">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" role="radio" data-mode="audio">Audio (MP3)</button>
+            <button type="button" role="radio" data-mode="video">Video (MP4)</button>
+          </div>
+
+          <div class="options" id="chips" role="radiogroup" aria-label="Quality" aria-describedby="pvNote"></div>
+          <div class="pv-note">
+            <span id="pvNote"></span>
+            <button type="button" class="link-btn" id="moreSizes" hidden aria-controls="chips">More sizes</button>
+          </div>
+
+          <div class="pv-actions">
+            <button class="btn primary large" id="downloadBtn"><span class="btn-label" id="downloadLabel">Download</span><kbd aria-hidden="true">Ctrl+Enter</kbd></button>
+            <span class="pv-dest" id="pvDestWrap" role="status"><span class="ic" id="pvDestIcon"></span><span id="pvDest"></span></span>
+            <span class="pv-done" id="pvDone" hidden>
+              <button type="button" class="btn plain" id="pvPlay"><span class="ic" data-icon="play"></span>Play</button>
+              <button type="button" class="icon-btn" id="pvReveal" title="Show in folder" aria-label="Show in folder"><span class="ic" data-icon="reveal"></span></button>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- placeholder while details load -->
+      <section class="card preview skeleton" id="skeleton" hidden aria-label="Loading video details">
+        <div class="art-col"><div class="art sk"></div></div>
+        <div class="pv-body">
+          <div class="sk line w70"></div>
+          <div class="sk line w30"></div>
+          <div class="sk block w50"></div>
+          <div class="sk block w90"></div>
+        </div>
+      </section>
+
+      <section class="downloads" aria-labelledby="dlHead">
+        <div class="dl-head">
+          <h3 id="dlHead">Downloads <span class="count" id="dlCount"></span></h3>
+          <button class="btn plain" id="clearBtn" hidden>Clear finished</button>
+        </div>
+        <ul class="list" id="dlList">
+          <li class="empty" id="empty">Downloads you start will appear here</li>
+        </ul>
+        <p class="fineprint">Only save videos you have the right to keep, like your own or ones the creator allows.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="statusbar">
+    <button class="btn plain folder" id="openFolderBtn">
+      <span class="ic" data-icon="folder"></span><span id="folderPath">…</span><span class="folder-parent" id="folderParent"></span>
+    </button>
+    <button class="btn plain" id="changeFolderBtn">Change…</button>
+    <span class="spacer"></span>
+    <span class="engine" id="engine"><i class="dot" aria-hidden="true"></i><span id="engineText">Checking engine…</span></span>
+    <button class="btn plain" id="updateBtn" title="Update the download engine (yt-dlp). Try this when downloads start failing">
+      <span class="ic" data-icon="refresh"></span><span>Update</span>
+    </button>
+  </footer>
+
+  <div class="toasts" id="toasts"></div>
+  <div class="sr-only" id="announcer" aria-live="polite"></div>
+
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

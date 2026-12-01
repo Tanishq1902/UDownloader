@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T17:57:17.959Z",
+  "title": "Design System: UDownloader",
+  "extensions": {
+    "colorMeta": {
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#0a84ff",
+        "tonalRamp": [
+          "#00234a",
+          "#003a78",
+          "#0052a8",
+          "#0071e3",
+          "#0a84ff",
+          "#5aa9ff",
+          "#a6d0ff",
+          "#e3f0ff"
+        ]
+      },
+      "signal-blue-fill": {
+        "role": "primary",
+        "displayName": "Signal Blue (fill)",
+        "canonical": "#0071e3"
+      },
+      "deep-graphite": {
+        "role": "neutral",
+        "displayName": "Deep Graphite",
+        "canonical": "#0d0d0f",
+        "tonalRamp": [
+          "#0d0d0f",
+          "#151517",
+          "#1d1d20",
+          "#26262a",
+          "#34343b",
+          "#4a4a52",
+          "#85858e",
+          "#a5a5ae"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#ededf0"
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink secondary",
+        "canonical": "#a5a5ae"
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink muted",
+        "canonical": "#85858e"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(255, 255, 255, 0.08)"
+      },
+      "positive": {
+        "role": "semantic",
+        "displayName": "Positive",
+        "canonical": "#4cc38a"
+      },
+      "negative": {
+        "role": "semantic",
+        "displayName": "Negative",
+        "canonical": "#ff8a80"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Space Grotesk 300. The headline, only while the window is empty."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The video title, clamped to two lines."
+      },
+      "body-large": {
+        "displayName": "Body large",
+        "purpose": "The line under the headline and the link field."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Row titles and tile values."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, segmented control, section header. Weight 400, never bold."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Sizes, notes, subtitles, fine print; tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "artwork-lift",
+        "value": "0 8px 24px rgba(0,0,0,0.5)",
+        "purpose": "The preview thumbnail."
+      },
+      {
+        "name": "thumb-contact",
+        "value": "0 1px 2px rgba(0,0,0,0.4), inset 0 0.5px 0 rgba(255,255,255,0.1)",
+        "purpose": "The segmented control thumb."
+      },
+      {
+        "name": "hud-float",
+        "value": "0 12px 32px rgba(0,0,0,0.45)",
+        "purpose": "Toasts."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgba(10,132,255,0.25)",
+        "purpose": "The link field while focused."
+      },
+      {
+        "name": "art-scrim",
+        "value": "linear-gradient(90deg, rgba(13,13,15,0.3) 0%, rgba(13,13,15,0.72) 34%, rgba(13,13,15,0.8) 100%)",
+        "purpose": "Between the blurred artwork and the preview content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The one easing curve for every transition."
+      },
+      {
+        "name": "color",
+        "value": "150ms",
+        "purpose": "Background, border and colour changes."
+      },
+      {
+        "name": "press",
+        "value": "80ms / 160ms",
+        "purpose": "Press in to 0.97 (0.92 for icon buttons) fast, spring back slower."
+      },
+      {
+        "name": "slide",
+        "value": "220ms",
+        "purpose": "The segmented thumb."
+      },
+      {
+        "name": "enter",
+        "value": "200-320ms",
+        "purpose": "Preview card rise (8px), row fade, toast drop (6px)."
+      },
+      {
+        "name": "glass",
+        "value": "blur(24px) saturate(160%)",
+        "purpose": "Backdrop filter for the toolbar and status bar."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "880px",
+        "purpose": "Preview artwork column shrinks from 256px to 200px."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Load and Download only; the one filled Signal Blue control.",
+      "html": "<button class=\"ds-btn-primary\">Download</button>",
+      "css": ".ds-btn-primary { height: 40px; padding: 0 24px; border: 0; border-radius: 12px; background: #0071e3; color: #fff; font: 400 14px/20px 'Space Grotesk', 'Segoe UI Variable Text', system-ui, sans-serif; transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), transform 120ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { background: #0063c8; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid #ededf0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paste; a quiet wash, never a colour.",
+      "html": "<button class=\"ds-btn-secondary\">Paste</button>",
+      "css": ".ds-btn-secondary { height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: rgba(255,255,255,0.12); color: #ededf0; font: 400 13px/20px 'Space Grotesk', 'Segoe UI Variable Text', system-ui, sans-serif; transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), transform 120ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-secondary:hover { background: rgba(255,255,255,0.18); } .ds-btn-secondary:active { transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 2px solid #ededf0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Link field",
+      "kind": "input",
+      "refersTo": "link-field",
+      "description": "Paste a link here; Paste and Load sit inside it.",
+      "html": "<label class=\"ds-field\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg><input placeholder=\"youtube.com/watch?v=…\"/></label>",
+      "css": ".ds-field { display: flex; align-items: center; gap: 8px; width: 420px; height: 48px; padding: 0 14px; border-radius: 16px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); color: #85858e; transition: border-color 150ms cubic-bezier(0.22,1,0.36,1), box-shadow 150ms cubic-bezier(0.22,1,0.36,1); } .ds-field:focus-within { border-color: rgba(255,255,255,0.32); box-shadow: 0 0 0 3px rgba(255,255,255,0.07); } .ds-field input { caret-color: #0a84ff; } .ds-field input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #ededf0; font: 400 15px/22px 'Space Grotesk', 'Segoe UI Variable Text', system-ui, sans-serif; } .ds-field input::placeholder { color: #85858e; }"
+    },
+    {
+      "name": "Segmented control",
+      "kind": "custom",
+      "refersTo": "segmented-control",
+      "description": "Audio (MP3) / Video (MP4) with a sliding thumb.",
+      "html": "<div class=\"ds-seg\"><span class=\"ds-seg-thumb\"></span><button aria-selected=\"true\">Audio (MP3)</button><button>Video (MP4)</button></div>",
+      "css": ".ds-seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; width: 288px; height: 36px; padding: 2px; border-radius: 10px; background: rgba(255,255,255,0.06); } .ds-seg button { position: relative; z-index: 1; border: 0; border-radius: 8px; background: transparent; color: #a5a5ae; font: 400 13px/20px 'Space Grotesk', 'Segoe UI Variable Text', system-ui, sans-serif; transition: color 150ms cubic-bezier(0.22,1,0.36,1); } .ds-seg button[aria-selected=\"true\"] { color: #ededf0; } .ds-seg button:hover { color: #ededf0; } .ds-seg button:focus-visible { outline: 2px solid #ededf0; outline-offset: 2px; } .ds-seg-thumb { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 8px; background: #34343b; box-shadow: 0 1px 2px rgba(0,0,0,0.2), inset 0 0.5px 0 rgba(255,255,255,0.12); }"
+    },
+    {
+      "name": "Option tile",
+      "kind": "chip",
+      "refersTo": "option-tile",
+      "description": "Quality picker tile: a plain word over the estimated size; the selected tile gets a Signal Blue ring and tick.",
+      "html": "<div class=\"ds-opts\"><button class=\"ds-opt\" aria-checked=\"true\" aria-label=\"Best, 320 kbps, 22.8 MB\"><b>Best</b><small>22.8 MB</small></button><button class=\"ds-opt\" aria-label=\"Great, variable bitrate, 17.4 MB\"><b>Great</b><small>17.4 MB</small></button></div>",
+      "css": ".ds-opts { display: grid; grid-template-columns: repeat(2, 128px); gap: 8px; } .ds-opt { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: 56px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.05); color: #ededf0; text-align: left; font-family: 'Space Grotesk', 'Segoe UI Variable Text', system-ui, sans-serif; transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), border-color 150ms cubic-bezier(0.22,1,0.36,1), transform 120ms cubic-bezier(0.22,1,0.36,1); } .ds-opt:hover { background: rgba(10,132,255,0.08); } .ds-opt:active { transform: scale(0.97); } .ds-opt:focus-visible { outline: 2px solid #ededf0; outline-offset: 2px; } .ds-opt b { font-size: 14px; font-weight: 400; } .ds-opt small { font-size: 12px; line-height: 16px; color: #a5a5ae; font-variant-numeric: tabular-nums; } .ds-opt[aria-checked=\"true\"] { border-color: #0a84ff; box-shadow: inset 0 0 0 1px #0a84ff; background: rgba(255,255,255,0.08); }"
+    },
+    {
+      "name": "Download row with ring",
+      "kind": "custom",
+      "refersTo": "download-row",
+      "description": "Signature: the progress ring fills in Signal Blue; the square stops it.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-art\"></span><div class=\"ds-main\"><div class=\"ds-title\">Big Buck Bunny</div><div class=\"ds-sub\">MP3, 320 kbps · 42% · 3.1 of 7.4 MB</div></div><button class=\"ds-ring\" aria-label=\"Stop\"><svg viewBox=\"0 0 28 28\"><circle class=\"t\" cx=\"14\" cy=\"14\" r=\"12\"/><circle class=\"b\" cx=\"14\" cy=\"14\" r=\"12\"/></svg></button></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; width: 480px; min-height: 60px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); font-family: 'Space Grotesk', 'Segoe UI Variable Text', system-ui, sans-serif; color: #ededf0; } .ds-art { width: 64px; height: 36px; border-radius: 6px; background: rgba(255,255,255,0.08); } .ds-main { min-width: 0; } .ds-title { font: 400 14px/20px inherit; } .ds-sub { margin-top: 2px; font-size: 12px; line-height: 16px; color: #a5a5ae; font-variant-numeric: tabular-nums; } .ds-ring { position: relative; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; } .ds-ring svg { width: 28px; height: 28px; transform: rotate(-90deg); } .ds-ring .t { fill: none; stroke: rgba(255,255,255,0.14); stroke-width: 2.5; } .ds-ring .b { fill: none; stroke: #0a84ff; stroke-width: 2.5; stroke-dasharray: 75.4; stroke-dashoffset: 43.7; } .ds-ring::after { content: ''; position: absolute; left: 10px; top: 10px; width: 8px; height: 8px; border-radius: 2px; background: #0a84ff; } .ds-ring:hover .t { stroke: #85858e; } .ds-ring:focus-visible { outline: 2px solid #ededf0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status bar",
+      "kind": "nav",
+      "refersTo": "status-bar",
+      "description": "Frosted glass bar: save folder, Change…, engine dot and version, Update.",
+      "html": "<div class=\"ds-status\"><button class=\"ds-plain\">Claude › Songs</button><button class=\"ds-plain\">Change…</button><span class=\"ds-spacer\"></span><span class=\"ds-engine\"><i></i>Ready</span><button class=\"ds-plain\">Update</button></div>",
+      "css": ".ds-status { display: flex; align-items: center; gap: 4px; width: 560px; height: 44px; padding: 0 12px; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(13,13,15,0.72); backdrop-filter: blur(24px) saturate(160%); font-family: 'Space Grotesk', 'Segoe UI Variable Text', system-ui, sans-serif; } .ds-plain { height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #a5a5ae; font-size: 13px; transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), color 150ms cubic-bezier(0.22,1,0.36,1); } .ds-plain:hover { background: rgba(255,255,255,0.12); color: #ededf0; } .ds-plain:focus-visible { outline: 2px solid #ededf0; outline-offset: 2px; } .ds-spacer { flex: 1; } .ds-engine { display: flex; align-items: center; gap: 8px; padding: 0 8px; font-size: 12px; color: #85858e; } .ds-engine i { width: 6px; height: 6px; border-radius: 50%; background: #4cc38a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The quiet utility",
+    "overview": "UDownloader should feel like a well-made utility that lives in the dark. It is deep graphite, exact and unhurried, and it gets out of the way once the file is saved. The interface has nothing to sell, so the chrome never raises its voice. Near-black greys, one blue, a single light-weight typeface and a 4px rhythm do all the work. The colour and life come from the content: each video's own artwork blooms softly behind its card.\n\nDark only. The window is always deep graphite (#0d0d0f), whatever the Windows theme. There is no light mode. Depth comes from small steps of white wash over the dark, not from shadows. Glass lives only in the toolbar and status bar, frosted panes that blur what scrolls beneath them. Full-window acrylic is optional (UDL_ACRYLIC=1).\n\nThe type carries the edge. Space Grotesk, a free cousin of the Styrene face Anthropic uses, gives the interface its slightly quirky, technical character. It is used only at light (300) and regular (400) weights. Hierarchy comes from size and ink colour, never from bold.\n\nThe window changes with the task. When nothing is loaded, a light 34px headline introduces the app. Once a link is loaded, the headline steps aside and the link field becomes the top of the window, like a real utility.\n\nControls are soft and tactile: generously sized (36px buttons, a 48px link field, 56px option tiles), rounded but never pill-shaped, with a quick press-in (scale 0.97, 80ms down, 160ms back).",
+    "keyCharacteristics": [
+      "Deep graphite, dark only, with a single Signal Blue accent",
+      "Space Grotesk at 300 and 400 only: no bold anywhere",
+      "The video's artwork as the only rich colour, behind a dark scrim that keeps every label legible",
+      "Frosted toolbar and status bar over a solid window",
+      "A headline only in the empty window, with the link field on top once a video is loaded",
+      "One easing curve. Only live progress loops."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Signal Blue is the only hue in the chrome. Keyboard focus is white or neutral, never blue, so focus and selection can't be confused. The link field's focus is a neutral hairline with a faint white halo. Only its caret is blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Artwork Owns the Colour Rule",
+        "body": "The thumbnail is blurred 56px at 45% opacity behind the preview card. A window-coloured scrim (30% at the artwork edge, rising to 72–80% under the controls) keeps all text legible, even on a near-white thumbnail. Never add a gradient, glow or tinted wash of your own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Only Rule",
+        "body": "No light theme and no light surfaces. A new surface is a white wash of at most 10% over the graphite, not a lighter grey fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Bold Rule",
+        "body": "Only weights 300 and 400 exist in this interface. Emphasis comes from size and ink colour.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every label is in sentence case, with no uppercase tracking and no exclamation marks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that can change uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Appears on Scroll Rule",
+        "body": "The toolbar's bottom hairline is hidden at rest and appears only once content has scrolled beneath the glass.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the window deep graphite (#0d0d0f), and build surfaces from white washes of at most 10%.",
+      "Do use Space Grotesk at 300 for the display headline and 400 for everything else.",
+      "Do keep every margin, padding and fixed height on the 4px grid.",
+      "Do keep Signal Blue to the primary action, the selection, the caret and live progress, and make keyboard focus white.",
+      "Do put the window-coloured scrim between artwork and text, and test with a near-white thumbnail.",
+      "Do show yt-dlp's raw errors only behind \"Details\". The visible message is a plain sentence with a next step.",
+      "Do use cubic-bezier(0.22, 1, 0.36, 1) for every transition: 150ms for colour, 80ms down and 160ms back for presses, 200–320ms for entering.",
+      "Do honour reduced-motion: every animation and transition collapses to 1ms."
+    ],
+    "donts": [
+      "Don't use a weight above 400 anywhere, or bring back a light theme.",
+      "Don't add gradients between hues, glows, coloured shadows, gradient text, or tinted blobs.",
+      "Don't make controls pill-shaped, or use container radii above 16px.",
+      "Don't use uppercase tracked labels, emoji, or exclamation marks.",
+      "Don't let the quality picker grow beyond one row of four tiles before \"More sizes\".",
+      "Don't add looping or decorative animation. Only live progress may loop."
+    ]
+  }
+}

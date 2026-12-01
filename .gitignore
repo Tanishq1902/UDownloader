@@ -1,0 +1,85 @@
+# ── Dependencies ────────────────────────────────────────────
+node_modules/
+.npm/
+.pnpm-store/
+
+# Python virtual environments (if any helper scripts ever use one)
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+
+# ── Build output ────────────────────────────────────────────
+dist/
+release/
+out/
+build/icon-src/
+
+# ── Binaries ────────────────────────────────────────────────
+# Engines are downloaded and checksum-verified by `npm run engines`, never committed.
+bin/
+licenses/FFmpeg-LICENSE.txt
+*.exe
+*.dll
+*.msi
+*.zip
+*.7z
+*.blockmap
+
+# ── Downloaded media and leftovers ──────────────────────────
+downloads/
+*.mp3
+*.mp4
+*.m4a
+*.webm
+*.mkv
+*.opus
+*.part
+*.ytdl
+*.temp.*
+*.part-Frag*
+
+# ── Test output ─────────────────────────────────────────────
+ui-test-out/
+test-results/
+*.log
+npm-debug.log*
+
+# ── Secrets: never commit these ─────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+credentials.json
+secrets.json
+*secret*
+*token*.json
+.npmrc
+cookies.txt
+*.cookies
+
+# ── Local AI-agent and editor setup ─────────────────────────
+.claude/
+.agent/
+.agents/
+.codex/
+.gemini/
+.opencode/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/live/
+.impeccable/config.local.json
+.vscode/
+.idea/
+
+# ── OS clutter ──────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store
